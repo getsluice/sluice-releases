@@ -30,12 +30,14 @@ By default, keys you already trust in `~/.ssh/known_hosts` count too, so a serve
 
 ## FTPS and HTTPS certificates
 
-FTPS sites, with **TLS, explicit** or **TLS, implicit**, and WebDAV sites with **HTTPS (recommended)**, are encrypted, and the server proves who it is with a certificate. Certificates work the same way for both.
+FTPS sites, with **TLS, explicit** or **TLS, implicit**, WebDAV sites with **HTTPS (recommended)**, and S3 sites over HTTPS, are encrypted, and the server proves who it is with a certificate. Certificates work the same way for all of them.
+
+S3 providers' own addresses always use HTTPS. An S3 site with **MinIO or other** uses HTTPS when its **Endpoint** starts with `https://`.
 
 - A certificate your computer already trusts is accepted without a question.
 - With explicit TLS, Sluice requires the encryption. If the server won't encrypt the connection, Sluice doesn't connect. It never quietly drops to plain FTP.
 - Over HTTPS, Sluice never quietly drops to HTTP, and never follows a server that tries to send it to HTTP. See [Redirects (WebDAV)](#redirects-webdav).
-- For a WebDAV site, Sluice sends nothing, not even your password, until the certificate has been accepted.
+- For a WebDAV or S3 site, Sluice sends nothing, not even your password or keys, until the certificate has been accepted.
 
 ### When a certificate can't be verified
 
@@ -68,13 +70,15 @@ For a saved site, Sluice asks the first time it connects, and asks again if you 
 
 While you're connected, the status bar shows an open lock and "FTP (not encrypted)".
 
-## Plain HTTP (WebDAV)
+## Plain HTTP (WebDAV and S3)
 
 A WebDAV site with **HTTP (not encrypted)** is like plain FTP: your password and files are sent unencrypted, so anyone on the network between you and the server can read them. Use it only for servers that offer nothing else, on a network you trust.
 
-Before such a site sends anything, Sluice asks the same question as for plain FTP, **This connection isn't encrypted**, with **Cancel** and **Connect**. It asks at the same times: the first time a saved site connects, again if you change the site's host or port, and every time with **Connect without saving**.
+The same goes for an S3 site with **MinIO or other** whose **Endpoint** starts with `http://`. Its requests, and your files, are sent unencrypted.
 
-While you're connected, the status bar shows an open lock and "WebDAV (not encrypted)". Over HTTPS, it shows a closed lock and "WebDAV".
+Before such a site sends anything, Sluice asks the same question as for plain FTP, **This connection isn't encrypted**, with **Cancel** and **Connect**. It asks at the same times: the first time a saved site connects, again if you change the site's host or port, and every time with **Connect without saving**. For an S3 site, the host and port are those in its **Endpoint**.
+
+While you're connected, the status bar shows an open lock and "WebDAV (not encrypted)" or "S3 (not encrypted)". Over HTTPS, it shows a closed lock and "WebDAV" or "S3".
 
 ## Redirects (WebDAV)
 
@@ -90,7 +94,7 @@ Sluice never silently follows a redirect anywhere else. It stops, and says where
 
 ## Allow older encryption
 
-Some older servers and devices offer only older encryption: older SSH methods for SFTP and SCP, or TLS 1.0 and 1.1 for FTPS and for WebDAV over HTTPS. Sluice doesn't use these unless you turn on **Allow older encryption** in that site's settings.
+Some older servers and devices offer only older encryption: older SSH methods for SFTP and SCP, or TLS 1.0 and 1.1 for FTPS, for WebDAV over HTTPS, and for S3 at an `https://` endpoint of MinIO or other. Sluice doesn't use these unless you turn on **Allow older encryption** in that site's settings.
 
 These older methods are weaker, so turn it on only for a site that needs it. It's set for each site, so your other sites aren't affected. A few of the very oldest methods can't be used at all. When a server offers only those, Sluice says "This server only offers encryption that's too old for Sluice to use."
 
@@ -99,8 +103,10 @@ These older methods are weaker, so turn it on only for a site that needs it. It'
 - Saved passwords and key passphrases are encrypted with your computer's keychain, and stored only on your computer.
 - Sluice saves a password only when **Save password** is ticked. Untick it, and Sluice asks for the password each time you connect.
 - For a key file, Sluice saves the file's path, not the key itself.
-- Deleting a site deletes its saved password too.
-- Sluice never shows a saved password again. In the site's form, the empty password field says "Unchanged".
+- An S3 site's secret access key and session token are saved in the same way, when **Save secret** is ticked. Its access key ID is saved with the site, as a username is.
+- Sluice keeps a saved session token only for the access key ID and the address it was saved with. If you change either, Sluice forgets the token, unless you type a new one.
+- Deleting a site deletes its saved password or secret too.
+- Sluice never shows a saved password or secret again. In the site's form, the empty field says "Unchanged".
 
 ## Copies of the files you edit
 
@@ -108,7 +114,7 @@ When you edit a file, Sluice keeps a private copy of it on your computer, which 
 
 ## What Sluice sends over the internet
 
-- Sluice connects only to the servers you add to it.
+- Sluice connects only to the servers you add to it. For an S3 site, that's the provider's address, or the endpoint you typed. On Amazon S3, it's also the address of each bucket's own region.
 - To tell you about new versions, it asks GitHub for the latest release when it starts and once a day after that. It requests `https://api.github.com/repos/getsluice/sluice-releases/releases/latest` with the header `User-Agent: Sluice/<version>`. To stop it, turn off **Tell me when a new version is available** in Settings › General.
 - It sends no analytics, crash reports or usage data.
 - Your saved sites, settings and the copies of files you're editing stay on your computer.

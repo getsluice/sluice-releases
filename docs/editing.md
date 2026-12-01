@@ -38,6 +38,7 @@ Save the file in your editor as usual. Sluice sees the save and uploads the file
 - Saves of one file go one after another, so the server always ends up with your newest version.
 - If the connection is down, the save waits and goes once Sluice has reconnected.
 - On WebDAV sites, each save replaces the file on the server in one step, so it stays the same file. On Nextcloud and ownCloud, the file keeps its shares, links, comments and versions.
+- On S3 sites, each save replaces the file in one step, because S3 keeps all of a file or none of it. The file keeps its storage class, its content type and its other details.
 
 ## The built-in editor
 
@@ -57,6 +58,8 @@ If the file's copy changes while you have unsaved changes, such as after **Keep 
 ## When the server's copy has changed
 
 Before each upload, Sluice checks the file on the server. If someone has changed it since you opened it, or since your last upload, Sluice stops before overwriting it, and asks.
+
+On S3 sites, the check is part of the save itself: S3 refuses the save if the file has changed. With a server that doesn't take that kind of save, Sluice looks at the file just before it saves instead. In a bucket with versioning, each save adds a new version.
 
 > **“index.php” changed on the server**
 >

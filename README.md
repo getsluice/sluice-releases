@@ -6,7 +6,7 @@
 
 Pick a saved site, double-click a file, edit it in the built-in editor or VS Code, and every save goes straight back to the server.
 
-Sluice connects over SFTP, SCP, FTP, FTPS and WebDAV. S3 is to come.
+Sluice connects over SFTP, SCP, FTP, FTPS and WebDAV, and to Amazon S3 and S3-compatible storage.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/main-window-dark.png">
@@ -34,6 +34,7 @@ The [user guide](docs/README.md) explains how to use Sluice:
 - [Browsing](docs/browsing.md)
 - [Editing files](docs/editing.md)
 - [Transfers](docs/transfers.md)
+- [S3 storage](docs/s3-storage.md)
 - [Terminal and Find](docs/terminal-and-find.md)
 - [Settings](docs/settings.md)
 - [Security and privacy](docs/security-and-privacy.md)

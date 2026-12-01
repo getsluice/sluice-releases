@@ -105,6 +105,124 @@ The server limits how big a file can be. Ask the server's administrator whether 
 
 The server said it's too busy to answer, or that it's down for maintenance. Wait a while, then try again.
 
+S3 sites show this message too, when the storage is busy or asks Sluice to slow down.
+
+## S3
+
+These messages are about S3 sites. [Sites](sites.md#s3-sites) explains the S3 fields, and [S3 storage](s3-storage.md) explains storage classes, archives and versions.
+
+### "These access keys aren't known to the server."
+
+The server doesn't know the **Access key ID**.
+
+- Check the access key ID in the site's form. Copy it again from your provider, without spaces.
+- Check **Provider** and its fields. Keys made with one provider don't work at another.
+- The keys may have been deleted or turned off. If so, make new ones in your provider's console.
+
+### "The secret access key is wrong."
+
+The server knows the access key ID, but the secret doesn't go with it. Sluice asks for the secret again, saying "The server didn't accept the secret access key. Try again." After three tries, it stops with this message.
+
+Copy the secret again, whole, from where you keep it. If you no longer have it, make new keys in your provider's console, and type both parts in the site's form.
+
+### "This computer's clock is … minutes off, and S3 refuses requests until it's right."
+
+The full message says how far off the clock is, such as "This computer's clock is 20 minutes off, and S3 refuses requests until it's right." S3 refuses requests whose time is too far from its own.
+
+Open System Settings, go to General, then Date & Time, and turn on **Set time and date automatically**. Then connect again.
+
+### "These keys can't list buckets. Enter the bucket's name in the site."
+
+The site's **Bucket** is empty, so Sluice asked for every bucket, but your keys aren't allowed to list them. Keys made for one bucket often can't. Type the bucket's name in the site's **Bucket**, then connect again.
+
+### "There's no bucket called … here."
+
+The full message is "There's no bucket called (name) here. Check the bucket's name in this site's settings." When Sluice can't tell the name, it says "There's no such bucket here. Check the bucket's name in this site's settings."
+
+- Check the spelling of the site's **Bucket**. Bucket names are in lowercase.
+- Check **Provider** and its fields, such as **Region**. The bucket may be with another provider, account or region.
+
+### "This bucket is in another region. Check the region in this site's settings."
+
+Choose the bucket's region in the site's **Region**. On Amazon S3, Sluice finds a bucket's region by itself, so you'll see this mostly with other providers.
+
+### "These access keys don't have permission for …"
+
+The full message names the file or folder, such as "These access keys don't have permission for /shop-backups/2026." Your keys reach the storage, but aren't allowed to do that there.
+
+Ask whoever manages the keys to allow it, or use keys that are allowed. In a folder's row, the other files go on, and the row lists the ones refused at the end.
+
+### "The session token is wrong or has run out. Enter a new one in this site's settings."
+
+Temporary keys last for a limited time, and then their session token runs out. Get new temporary keys from your provider. Type the new **Access key ID**, **Secret access key** and **Session token** in the site's form, because they go together. For keys that aren't temporary, leave **Session token** empty.
+
+### "This file is archived. Bring it back first."
+
+The file is in Glacier Flexible Retrieval or Glacier Deep Archive, or in an Intelligent-Tiering archive tier. S3 can't send it until it's brought back.
+
+1. Choose **Bring Back** on the transfer's row, or right-click the file and choose **Bring Back from Archive…**.
+2. Choose a speed and how many days to keep the copy, then choose **Bring Back**.
+3. Once the **Class** column says "Back until …", download the file again.
+
+A folder with archived files in it can't be renamed until they're back. Sluice then says, for example, "3 files in this folder are archived, so it can't be renamed yet. Bring them back from the archive first." [S3 storage](s3-storage.md#archived-files) explains more.
+
+### "The file changed while it was uploading."
+
+The file on your computer changed while Sluice was sending it, for example a backup that was still being written. Wait until the file is finished, then choose **Retry**. The upload starts again from the beginning, and its old parts are cleared from S3.
+
+### "The downloaded file doesn't match the copy on the server."
+
+Sluice checks every download from S3. This one didn't match what S3 stored, even after a second try from the start, so Sluice didn't put it in place. Choose **Retry**. If it keeps happening, please [report it](#report-a-problem).
+
+### "What reached S3 didn't match the file …"
+
+There are two messages:
+
+- "What reached S3 didn't match the file, so S3 didn't keep it." The file was damaged on the way, and S3 refused it. Choose **Retry**.
+- "What reached S3 didn't match the file. Save or upload it again to replace the copy there." This server doesn't check uploads as they arrive, so Sluice checked afterwards. The damaged copy is on the server until you save or upload the file again.
+
+### "This file is locked by its bucket's retention settings."
+
+The bucket uses Object Lock, and the file is kept by a retention period or a legal hold, so S3 refused the change. The file's Properties show its **Retention** and **Legal hold**. Wait until the retention ends, or ask the bucket's owner.
+
+### "S3 takes files of up to 5 TB, and this one is larger."
+
+S3 can't keep a file this big. Split it into smaller files, then upload those.
+
+### "This file is encrypted with your own key, which Sluice doesn't have."
+
+The file was uploaded by another app with an encryption key of its own. Without that key, Sluice can't read it, copy it or change its class. Use the app that uploaded it.
+
+### "Fast bring-backs aren't available right now. Choose Standard or Bulk."
+
+Amazon has no room for Fast bring-backs at the moment. Choose **Standard** or **Bulk**, or try **Fast** again later.
+
+### "Versioning is suspended in this bucket, so making this version current would replace another version for good."
+
+Sluice doesn't make that version current, because another version would be lost. Use **Download…** to get the version instead. Or turn versioning back on in your provider's console, then try again.
+
+### "The file changed on the server while it was being renamed, …"
+
+The full message is "The file changed on the server while it was being renamed, so both names are kept: the new one has the file as it was copied, and the old one has the change." Look at both files, keep the one you want, and delete the other.
+
+### S3 transfers that can't carry on from where they stopped
+
+An S3 upload carries on from the parts already sent, after a pause, a lost connection or a quit. Sometimes it can't:
+
+- "The file changed since its upload stopped, so it can't carry on from there." The file on your computer has changed since the upload stopped.
+- "S3 no longer has the parts of this upload, so it can't carry on from there." The parts were cleared, for example with **Clear** in the bucket's Properties, or by a rule set on the bucket.
+
+For both, the row has **Upload Again**, which sends the file from the start, and **Discard**, which cancels the upload and clears its parts. In a folder upload, such files go again from the start by themselves.
+
+A remembered transfer can also say "This site's bucket or address has changed since the transfer stopped, so it can't carry on from there." The site's **Bucket**, or its **Provider** or the provider's fields, were changed after the transfer stopped. Cancel the transfer, and start it again.
+
+### Good to know
+
+- Sluice doesn't create or delete buckets, or change their settings. Do that in your provider's console.
+- Only S3 uploads and S3 folder renames, on saved sites, carry on after a quit. Downloads, and transfers on other kinds of site, are cancelled at quit as before.
+- When you rename a folder, its files of up to 5 GB take the bucket's default encryption. A file you rename on its own keeps its encryption.
+- S3 has no terminal, and no permissions or owners.
+
 ## Logging in
 
 | Message | What to do |
@@ -115,7 +233,7 @@ The server said it's too busy to answer, or that it's down for maintenance. Wait
 | No SSH agent is running. Start one, or choose a key file instead. | Start your SSH agent, or enter its socket in **Agent socket**. |
 | The SSH agent has no keys loaded. Add one, or choose a key file instead. | Add a key to the agent, for example with `ssh-add`. |
 | Connection cancelled because the server's identity wasn't trusted. | You cancelled the server's key question. Connect again and check the fingerprint. See [Security and privacy](security-and-privacy.md). |
-| Can't store passwords securely on this Mac. | Sluice couldn't use your keychain. Choose **Always Allow** if macOS asks about it. Until then, untick **Save password** and type the password when you connect. |
+| Can't store passwords securely on this Mac. | Sluice couldn't use your keychain. Choose **Always Allow** if macOS asks about it. Until then, untick **Save password**, or **Save secret** for S3, and type the password or secret when you connect. |
 
 ## Reaching the server
 
@@ -159,11 +277,11 @@ The server said it's too busy to answer, or that it's down for maintenance. Wait
 
 - your version of Sluice, from Sluice › About Sluice;
 - your version of macOS;
-- the site's protocol, and for FTP and WebDAV its encryption;
-- the kind of server, if you know it, such as OpenSSH, vsftpd, Nextcloud or a particular NAS;
+- the site's protocol, for FTP and WebDAV its encryption, and for S3 its provider;
+- the kind of server, if you know it, such as OpenSSH, vsftpd, Nextcloud, MinIO or a particular NAS;
 - Sluice's message, word for word;
 - what you did just before it happened.
 
-Never include passwords, passphrases or private keys.
+Never include passwords, passphrases, private keys, secret access keys or session tokens.
 
 If you'd rather not post in public, email [meeeet.dev@gmail.com](mailto:meeeet.dev@gmail.com).

@@ -12,6 +12,8 @@ Open Settings with ⌘, (Sluice › Settings…). It has four panes: **General**
 | Show hidden files | Shows files and folders whose names start with a dot, in every tab and in the folder tree. ⇧⌘. does the same. | Off |
 | Tell me when a new version is available | Checks GitHub for a new version when Sluice starts and once a day after that. Turn it off to stop the check. | On |
 
+**Show Deleted Files**, for S3 sites, is in the View menu rather than here. It's off until you turn it on. See [S3 storage](s3-storage.md#deleted-files).
+
 ## Editing
 
 ![Settings, Editing: Open text files in Built-in editor, and apps chosen for other file types](images/settings-editing.png)
@@ -45,4 +47,4 @@ Connection settings count from the next connection, or the next check of a serve
 
 ## Settings for each site
 
-Some settings belong to a site rather than to Sluice: the protocol, the encryption, the server path for WebDAV, **Allow older encryption**, how you log in, and the folder to open. They're in the site's form on the Sites tab. See [Sites](sites.md).
+Some settings belong to a site rather than to Sluice: the protocol, the encryption, the server path for WebDAV, the provider, bucket and storage class for S3, **Allow older encryption**, how you log in, and the folder to open. They're in the site's form on the Sites tab. See [Sites](sites.md).

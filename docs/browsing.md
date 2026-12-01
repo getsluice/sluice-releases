@@ -47,7 +47,9 @@ A terminal or a search can have a tab of its own too. See [Terminal and Find](te
 | Terminal | Open a terminal in this folder, in the bottom panel. |
 | Sites… | Show the Sites tab. |
 
-A button is greyed out when it can't be used, such as Rename with more than one item selected. On FTP and WebDAV sites, Terminal is always greyed out. Hover over it to see why: "FTP has no terminal." or "WebDAV has no terminal."
+A button is greyed out when it can't be used, such as Rename with more than one item selected. On FTP, WebDAV and S3 sites, Terminal is always greyed out. Hover over it to see why: "FTP has no terminal.", "WebDAV has no terminal." or "S3 has no terminal."
+
+At an S3 site's list of buckets, New Folder and Upload are greyed out too. Hover over them to see why: "Sluice doesn't make buckets." and "Open a bucket to upload into it."
 
 ## The path bar
 
@@ -68,6 +70,8 @@ Drag the divider between the tree and the file list to make the tree wider or na
 The file list shows what's in the folder, folders first. Its columns are **Name**, **Size**, **Modified**, **Rights** and **Owner**. A `..` row at the top goes up a folder when you double-click it.
 
 On WebDAV sites, the **Rights** and **Owner** columns are empty, because WebDAV has no permissions or owners.
+
+On S3 sites, the columns are **Name**, **Size**, **Modified** and **Class**. See [S3 buckets and folders](#s3-buckets-and-folders).
 
 - Double-click a folder to open it.
 - Double-click a file to edit it. See [Editing files](editing.md).
@@ -102,6 +106,24 @@ Right-click an item, or the empty space in the list, for:
 
 **Copy path** copies the full paths of the selected items, one per line, or the folder's path when nothing is selected.
 
+On S3 sites, the menu also has **Bring Back from Archive…** when the selection holds an archived file or a folder. A file or folder listed as deleted, with Show Deleted Files on, has only **Undelete** and **Copy path**. [S3 storage](s3-storage.md) explains both.
+
+## S3 buckets and folders
+
+On an S3 site, your buckets are the top-level folders.
+
+- With the site's **Bucket** empty, `/` lists every bucket your keys can list. Open a bucket to work inside it.
+- With a **Bucket** in the site, `/` is that bucket, and Sluice never goes above it.
+- Sluice doesn't make, delete or rename buckets. At the list of buckets, New Folder, New File and Upload are greyed out, and so are Rename and Delete for a bucket.
+
+S3 has no real folders. A folder is the start of its files' names, such as `photos/` in `photos/2026/beach.jpg`. A folder you make with **New Folder** stays while it's empty. Any other folder goes once nothing is left in it.
+
+In the file list:
+
+- **Modified** is when S3 got the file. A folder has no time, so its **Modified** is empty. A bucket shows when it was made.
+- **Class** shows each file's storage class, such as "Standard" or "Glacier Deep Archive". For an archived file, it shows its state first, such as "Archived · Glacier Flexible Retrieval". See [S3 storage](s3-storage.md#archived-files).
+- A big folder is listed in parts. While it loads, the list says how far it has got, such as "Listing… 23,000 so far", and the files show once it's done.
+
 ## New folders, new files, renaming and deleting
 
 - **New Folder** and **New File** ask for a name, then make the item in the folder you're in.
@@ -109,6 +131,22 @@ Right-click an item, or the empty space in the list, for:
 - **Delete** asks first, because a server has no Trash: "It'll be removed from user@host permanently. This can't be undone." **Cancel** is the default, so Return cancels. Deleting a folder deletes everything in it. The delete shows in the transfer panel while it runs.
 
 On WebDAV sites, deleting a folder is one step: the server removes the folder and everything in it at once. On Nextcloud, the folder goes to Nextcloud's trash as one item, with everything in it.
+
+### Renaming and deleting on S3
+
+S3 can't rename anything, so Sluice copies the file to its new name, then deletes the old name once the copy is confirmed.
+
+- A renamed file keeps its storage class, its content type and its other details.
+- If the file changes on the server while it's being renamed, Sluice keeps both names, and says "The file changed on the server while it was being renamed, so both names are kept: the new one has the file as it was copied, and the old one has the change."
+- A folder is renamed by a row in the Transfers tab, which says how many files it has moved, such as "Renaming · 120 items", and then "Renamed ✓". It can't be paused.
+- A folder rename never writes over a file already at the new name. That file stays under the old name, the rest go on, and the row lists it at the end. See [Folders on S3](transfers.md#folders-on-s3).
+- If a folder rename stops partway, the files are split between both names. **Retry** carries on with the files still under the old name.
+- A folder with archived files in it can't be renamed until they're brought back.
+- When you rename a folder, its files of up to 5 GB take the bucket's default encryption. A file you rename on its own keeps its encryption.
+
+Deleting a file on S3 is one step. Deleting a folder deletes every file in it, 1,000 at a time, and its row says how many are gone, such as "Deleting · 2,000 items". If S3 refuses a file, the rest go on, and the row lists it at the end.
+
+In a bucket with versioning on, the delete question says "Older versions stay in the bucket. Show Deleted Files to get them back." See [S3 storage](s3-storage.md#versions).
 
 A name can't be empty, can't contain "/", and can't be "." or "..".
 
@@ -122,6 +160,16 @@ Some servers don't allow changing permissions. Properties then says "This server
 
 WebDAV has no permissions. On WebDAV sites, Properties shows the permissions greyed out, and says "WebDAV has no permissions."
 
+### Properties on S3
+
+S3 has no permissions either. On S3 sites, Properties shows an item's details and its storage class, and says "S3 has no permissions."
+
+For a file, it shows its **Name**, **Path** and **Size**, when it was **Uploaded**, and its own **Modified** time if it was uploaded with one. Then come its **Content type**, **Storage class** and **Encryption**, and its **Retention** and **Legal hold** if its bucket keeps it locked.
+
+- Choose another class in **Storage class**, then **OK**, to change it. With several items selected, Properties shows **Storage class** alone. See [S3 storage](s3-storage.md#change-the-class-of-files).
+- In a bucket with versioning, a file's Properties lists its versions. See [S3 storage](s3-storage.md#versions).
+- A bucket's Properties lists its unfinished uploads. See [S3 storage](s3-storage.md#unfinished-uploads).
+
 ## Hidden files
 
 Hidden files are those whose names start with a dot, such as `.htaccess`. To show or hide them in every tab and in the folder tree, press ⇧⌘. (View › Show Hidden Files), or use **Show hidden files** in Settings › General.
@@ -133,6 +181,7 @@ On the left, the status bar shows how this tab reaches the server, behind a lock
 - `SFTP`, `SCP`, or `SCP (no SFTP here)` for an SFTP site whose server has no SFTP;
 - `FTPS`, or `FTP (not encrypted)` behind an open lock for an FTP site with no encryption;
 - `WebDAV`, or `WebDAV (not encrypted)` behind an open lock for a WebDAV site over HTTP;
+- `S3`, or `S3 (not encrypted)` behind an open lock for an S3 site at an `http://` endpoint, then where the storage is: the provider and region, such as `S3 · Amazon S3 · eu-west-2`, Cloudflare R2 alone, or for MinIO or other the endpoint's host and the region;
 - then **Connecting…**, **Connected**, **Reconnecting…** or **Disconnected**.
 
 On the right, it shows how much of the folder is selected, such as "2 of 6 selected, 34 KB". When the bottom panel is hidden and has something to show, **Show transfers** brings it back, with a summary such as "2 running · 1 waiting".
@@ -159,7 +208,7 @@ On the right, it shows how much of the folder is selected, such as "2 of 6 selec
 | ⌘↑ | Go › Enclosing Folder | Go up a folder. |
 | ⇧⌘G | Go › Go to Folder… | Type a folder in the path bar. |
 
-The File menu also has **Edit**, **Upload…**, **Download…**, **Rename…** and **Open Terminal in New Tab**. Edit and Rename… have F4 and F2, below.
+The File menu also has **Edit**, **Upload…**, **Download…**, **Rename…** and **Open Terminal in New Tab**. Edit and Rename… have F4 and F2, below. The View menu also has **Show Deleted Files**, for S3 sites. See [S3 storage](s3-storage.md#deleted-files).
 
 ### F-keys and other keys
 

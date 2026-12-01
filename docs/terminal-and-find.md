@@ -14,7 +14,7 @@ A terminal opens on the server you're browsing, already logged in, in the folder
 - Choose File › Open Terminal in New Tab to open one in a tab of its own.
 - Right-click a folder, or the empty space in the file list, and choose **Open terminal here**.
 
-Terminals work on SFTP and SCP sites. FTP and WebDAV have no terminal, so on their sites the Terminal button is greyed out. Hover over it to see why: "FTP has no terminal." or "WebDAV has no terminal."
+Terminals work on SFTP and SCP sites. FTP, WebDAV and S3 have no terminal, so on their sites the Terminal button is greyed out. Hover over it to see why: "FTP has no terminal.", "WebDAV has no terminal." or "S3 has no terminal."
 
 You can have up to four terminals on each server. The first is named after the site, and the next ones are numbered, such as "My shop 2". The terminal's header shows `user@host` and the folder it started in.
 
@@ -60,6 +60,8 @@ Tick **Include hidden files** to search hidden files and folders too. It starts 
 Choose **Find**, or press Return, to show the results in the bottom panel. Choose **Find in New Tab** to show them in a tab of their own. The next search starts with the name you last searched for.
 
 Find doesn't follow links into other folders, so a link that loops back can't keep a search going.
+
+Find works on S3 sites too. There, it lists everything below the folder in one go, rather than folder by folder. Folders it finds on S3 have no **Modified** time.
 
 ### Results
 
