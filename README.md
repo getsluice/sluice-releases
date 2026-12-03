@@ -31,6 +31,7 @@ The [user guide](docs/README.md) explains how to use Sluice:
 
 - [Getting started](docs/getting-started.md)
 - [Sites](docs/sites.md)
+- [Importing sites](docs/importing-sites.md)
 - [Browsing](docs/browsing.md)
 - [Editing files](docs/editing.md)
 - [Transfers](docs/transfers.md)

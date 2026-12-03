@@ -26,7 +26,7 @@ Sluice encrypts saved passwords, key passphrases and S3 secrets with your comput
 
 Sluice opens on the **Sites** tab. On the left is the list of your saved sites, in folders if you like. On the right are the selected site's settings.
 
-Until you have a saved site, the right side says "Add a server to get started", with a **New site** button.
+Until you have a saved site, the right side says "Add a server to get started", with **New site** and **Import Sites…** buttons. **Import Sites…** brings over the sites you've saved in other apps, such as FileZilla, Cyberduck or your SSH config. See [Importing sites](importing-sites.md).
 
 You can come back to the Sites tab at any time:
 
@@ -35,6 +35,8 @@ You can come back to the Sites tab at any time:
 - or press ⌘T (File › New Tab).
 
 ## Make your first site
+
+If your sites are saved in another app, you can import them instead, with **Import Sites…**. To make a site yourself:
 
 1. Choose **New site**.
 2. Leave **Protocol** on **SFTP**, unless your server needs SCP, FTP or WebDAV, or your files are in S3 storage. [Sites](sites.md) explains each choice.
@@ -66,7 +68,7 @@ Once the server answers, the Sites tab turns into the server's tab. It shows the
 
 ## When a new version comes out
 
-Sluice checks for a new version when it starts and once a day after that. When there is one, the Sites tab shows a banner such as "Sluice 1.6.0 is available." **Download** opens the release page in your browser, and **Not now** hides the banner until you next open Sluice. **About Sluice**, in the Sluice menu, shows your version and says when a newer one is available.
+Sluice checks for a new version when it starts and once a day after that. When there is one, the Sites tab shows a banner such as "Sluice 1.7.0 is available." **Download** opens the release page in your browser, and **Not now** hides the banner until you next open Sluice. **About Sluice**, in the Sluice menu, shows your version and says when a newer one is available.
 
 To update, download the new `Sluice.dmg` and drag Sluice to the Applications folder, replacing the old one. Your sites, settings, saved passwords and S3 secrets are kept, because Sluice stores them outside the app. Then confirm the new version with **Open Anyway**, as above, and choose **Always Allow** if macOS asks about the keychain again.
 

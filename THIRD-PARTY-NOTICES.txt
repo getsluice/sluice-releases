@@ -6,6 +6,9 @@ followed by the licence's text.
 Sluice is built on Electron, which includes Chromium. Their licences ship with the app as
 LICENSE.electron.txt and LICENSES.chromium.html, in Sluice's Resources folder.
 
+FileZilla, Cyberduck and WinSCP, and their logos, are trademarks of their owners. Sluice shows them
+only to say which app an imported site came from.
+
 - ssh2 1.17.0 (MIT)
 - asn1 0.2.6 (MIT)
 - safer-buffer 2.1.2 (MIT)

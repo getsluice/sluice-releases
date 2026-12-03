@@ -265,6 +265,72 @@ A remembered transfer can also say "This site's bucket or address has changed si
 | Another file open for editing would share this file's copy on this Mac … Stop editing it first. | Two files whose names differ only in capitals or accents can't be edited at once. Stop editing the other one. |
 | Sluice couldn't move your version to the Trash, so it kept it and changed nothing. | Keep server version or Discard couldn't use the Trash. Nothing was changed. |
 
+## Importing sites
+
+These messages show in the Import Sites sheet. [Importing sites](importing-sites.md) explains the sheet. A message on one card doesn't stop the other cards: their sites can still be imported.
+
+### "Sluice doesn't recognise this file. It reads FileZilla, Cyberduck and WinSCP exports, and SSH config files."
+
+The file you chose with **Choose a File…** isn't one of those. Sluice tells a file by what's in it, not by its name, so renaming a file doesn't help. The card is headed with the file's name alone.
+
+- For WinSCP, choose the `.ini` file from **Tools › Export/Backup Configuration…**, on WinSCP's Login window.
+- For FileZilla, choose its `sitemanager.xml`, or an export from **File › Export…**.
+- For Cyberduck, choose its `.duck` bookmark files.
+- Sluice tells an SSH config by its lines. Each line is a setting, such as `HostName example.com`, or a comment, and at least one is a `Host`, `Match` or `Include` line.
+
+### "macOS didn't let Sluice read Cyberduck's bookmarks. …"
+
+The full message is "macOS didn't let Sluice read Cyberduck's bookmarks. Choose its .duck files with Choose a File…, or allow it in System Settings, Privacy & Security." macOS protects the folder where Cyberduck keeps its bookmarks, and Sluice wasn't allowed to read it, for example because **Don't Allow** was chosen when macOS asked.
+
+Either way works:
+
+- Choose **Choose a File…**. In the panel, press ⇧⌘G, and go to `~/Library/Group Containers/G69SCX94XU.duck/Library/Application Support/duck/Bookmarks`. Select the `.duck` files, such as with ⌘A, then choose **Choose**. Each file adds a Cyberduck card.
+- Or allow Sluice in System Settings, Privacy & Security, then close the sheet and open **Import Sites…** again.
+
+Bookmarks in Cyberduck's older folder may still be listed under the message, if Sluice could read that one.
+
+### "Sluice couldn't read (file): (why)."
+
+The message names the file, and says why it couldn't be read, such as "Sluice couldn't read sitemanager.xml: it isn't valid XML." The card then holds no sites, and the other cards work as usual.
+
+| Why | What to do |
+| --- | --- |
+| it isn't there | The file was moved or deleted. Choose it again from where it is now. |
+| access to it was refused | Your account isn't allowed to read the file. Copy it somewhere you can read, such as your Desktop, then choose the copy. |
+| it's a folder | Choose the files inside the folder. |
+| it couldn't be opened | Something stopped Sluice opening the file. Copy it to your Desktop, then choose the copy. |
+| it's over 10 MB | Sluice reads files of up to 10 MB. Export fewer sites at a time. |
+| it isn't valid XML | The file is damaged, or was cut short. Export it again from its app. |
+| it isn't a FileZilla site list | The file at FileZilla's place isn't one FileZilla wrote. Export your sites again from FileZilla. |
+| it has too many folders inside folders | FileZilla's folders are nested more than 100 deep. Move the sites into fewer folders in FileZilla, then try again. |
+| it's a binary bookmark file | The `.duck` file is in binary form, which Sluice doesn't read. Make a copy, turn it into text in Terminal with `plutil -convert xml1` and the copy's name, then choose the copy. |
+| it isn't a property list | The `.duck` file is damaged, or isn't a Cyberduck bookmark. |
+| it isn't a Cyberduck bookmark | The file is a property list, but not one of Cyberduck's bookmarks. |
+| it has too many values inside values | The `.duck` file holds more than Sluice reads. It's probably damaged. |
+| it holds something Sluice didn't expect | Sluice couldn't make sense of part of the file. Please [report it](#report-a-problem), without the file, as it may hold passwords. |
+
+When Sluice finds Cyberduck's bookmarks by itself, it passes over a bookmark it can't read, and lists the rest.
+
+### "Check this site's settings"
+
+The sheet tags a site "Check this site's settings", in amber, when Sluice couldn't use one of its settings as it was. After the import, the site is listed under "Check these sites' settings." Sluice changed the setting so it could save the site:
+
+- a port that isn't a number from 1 to 65535 is the site type's usual port;
+- an S3 region the provider doesn't have is the provider's usual region;
+- an S3 bucket name Sluice doesn't accept is left out of **Bucket**, and goes first in **Folder to open after connecting**;
+- a way of logging in Sluice doesn't know is a password;
+- a WinSCP FTP encryption Sluice doesn't know is **TLS, explicit (recommended)**.
+
+Open the site on the Sites tab, and compare its settings with the other app's. Fix what's different, then choose **Save**. [Sites](sites.md) explains each field.
+
+### "Sluice didn't find sites from other apps on this computer. …"
+
+The full message ends with "Choose an export with Choose a File…", because Sluice looks by itself only for FileZilla's site list, Cyberduck's bookmarks and `~/.ssh/config`. For anything else, such as a WinSCP export or a file from another computer, choose it with **Choose a File…**.
+
+### "Can't store passwords securely on this Mac."
+
+When this shows in the Import Sites sheet, nothing was imported, because Sluice couldn't use your keychain for the passwords. Choose **Always Allow** if macOS asks about the keychain, then import again. Or untick **Bring saved passwords**, and import the sites without their passwords.
+
 ## Sluice's own files
 
 - "Your saved sites file was damaged, so Sluice started a new one. The old file was kept at …" shows on the Sites tab. The message says where the old file is.
@@ -279,6 +345,7 @@ A remembered transfer can also say "This site's bucket or address has changed si
 - your version of macOS;
 - the site's protocol, for FTP and WebDAV its encryption, and for S3 its provider;
 - the kind of server, if you know it, such as OpenSSH, vsftpd, Nextcloud, MinIO or a particular NAS;
+- for an import, which app the sites came from;
 - Sluice's message, word for word;
 - what you did just before it happened.
 

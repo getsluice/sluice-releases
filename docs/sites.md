@@ -4,6 +4,8 @@
 
 A site is a server you've saved: its address, how to log in, and the folder to open. Your sites are on the **Sites** tab. To show it, choose **＋** in the tab strip, **Sites…** on the toolbar, or press ⌘T.
 
+You can make each site yourself, with the form below, or bring over the sites you've saved in other apps, with **File › Import Sites…**. See [Importing sites](importing-sites.md).
+
 ## The Sites tab
 
 The left side lists your saved sites, folders first, then the sites that aren't in a folder, each in name order. Below the list are three buttons: **New site**, **New folder** and **Delete**.
@@ -245,6 +247,8 @@ Folders keep the list tidy. They hold sites, one level deep.
 - To move a site into a folder, drag it onto the folder, or choose the folder in the site's **Folder** menu and save. To take it out, drag it onto the empty space below the list, or choose **None**.
 
 **New site** starts the new site in the selected folder, or in the folder of the selected site.
+
+Imported sites keep their folders. A folder inside a folder comes over as one folder, such as "Clients › Acme". See [Importing sites](importing-sites.md#what-comes-over).
 
 ## Delete a site or a folder
 
