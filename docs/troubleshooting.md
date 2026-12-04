@@ -30,6 +30,7 @@ Related messages:
 
 - "This server doesn't offer SCP. Choose SFTP for this site instead." means an SCP site's server has no SCP. Choose **SFTP**.
 - "This server has neither SFTP nor SCP, so Sluice can't open it." means the server lets you log in over SSH but offers no way to work with files. If it offers FTP, try an FTP site.
+- "This account isn't allowed to log in over SSH, so SFTP can't start. Turn on SSH access for it in your hosting panel." means your user name and key or password were accepted, but the server won't start anything for this account. Hosting companies often switch SSH off for an account until you turn it on. Look in your hosting control panel for "SSH access" or "shell access", turn it on, and connect again. For an SCP site, the message says SCP instead of SFTP.
 
 ## "This server lets Sluice copy files but not list folders, so Sluice can't open it."
 

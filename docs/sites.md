@@ -10,6 +10,8 @@ You can make each site yourself, with the form below, or bring over the sites yo
 
 The left side lists your saved sites, folders first, then the sites that aren't in a folder, each in name order. Below the list are three buttons: **New site**, **New folder** and **Delete**.
 
+To make the list wider or narrower, drag the line between it and the site's settings. Double-click the line to put it back to its usual width. With the line selected, the left and right arrow keys move it too. Sluice remembers the width, and every Sites tab uses it.
+
 - Click a site to show its settings on the right.
 - Double-click a site, or select it and press Return, to connect.
 - Hover over a site to see its `user@host`.
