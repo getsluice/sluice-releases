@@ -70,7 +70,7 @@ An amber tag marks a site that needs a look. The site starts ticked, and comes o
 
 | Tag | Colour | What it means |
 | --- | --- | --- |
-| Goes through another server | Amber, with a warning sign | The site reaches its server through a jump host or a proxy, which Sluice can't do yet. Its tooltip says "Goes through another server, which Sluice can't do yet." |
+| Goes through another server | Amber, with a warning sign | The site reaches its server through another server in a way Sluice can't bring over, such as an SSH config `ProxyCommand`. Its tooltip says "Goes through another server in a way Sluice can't bring over." See [Jump hosts and proxies](#jump-hosts-and-proxies). |
 | Key file not found on this computer | Amber | The site logs in with a key file that isn't on this computer, such as a Windows path from WinSCP. The site comes over with that path. |
 | Password locked by a master password | Amber | The other app locks its saved passwords with a master password, so the password can't come over. The site comes over without it. |
 | Check this site's settings | Amber | A setting couldn't come over as it was, so Sluice changed it to save the site. See [Troubleshooting](troubleshooting.md#check-this-sites-settings). |
@@ -81,7 +81,7 @@ An amber tag marks a site that needs a look. The site starts ticked, and comes o
 
 ### Bring saved passwords
 
-**Bring saved passwords** is ticked to start with. While it's ticked, sites come over with the passwords the other app's file holds. S3 sites come over with their secret access keys, and their session tokens when the file has them.
+**Bring saved passwords** is ticked to start with. While it's ticked, sites come over with the passwords the other app's file holds. S3 sites come over with their secret access keys, and their session tokens when the file has them. A jump host's or a proxy's saved password comes over too.
 
 Untick it to leave every password behind. The sites then ask for their passwords at their first connect.
 
@@ -105,6 +105,7 @@ For each site:
 - its folder to open after connecting;
 - for FTP and WebDAV sites, its encryption, and for a WebDAV site its server path;
 - for S3 sites, its provider, region, account ID or endpoint, and bucket;
+- its jump host and its proxy, where Sluice can bring them over. See [Jump hosts and proxies](#jump-hosts-and-proxies);
 - its saved password, while **Bring saved passwords** is ticked.
 
 How some of these come over:
@@ -126,13 +127,36 @@ Each site takes the settings `ssh` would use for it: `HostName`, `User`, `Port`,
 - With no `IdentityFile`, the site logs in with the first of `~/.ssh/id_rsa`, `~/.ssh/id_ecdsa` and `~/.ssh/id_ed25519` that's there, or with a password if none is.
 - `Include` lines are followed, with wildcards, relative to `~/.ssh`.
 - `Match` blocks are skipped.
-- A host with `ProxyJump` or `ProxyCommand` is tagged "Goes through another server".
+- A host with `ProxyJump` connects through its jump host. See [Jump hosts and proxies](#jump-hosts-and-proxies).
+- A host with `ProxyCommand` is tagged "Goes through another server".
+
+### Jump hosts and proxies
+
+Sluice 1.7 brings a site's route over where it can. See [Jump hosts and proxies](jump-hosts-and-proxies.md) for how routes work.
+
+From an SSH config, `ProxyJump` sets the site's **Connect through**:
+
+- When the jump host is another `Host` entry in the same file, imported at the same time, the site goes through that new site.
+- Otherwise, when you already have a saved SFTP or SCP site with the jump host's address, port and user, the site goes through that saved site. The saved site stays as it is.
+- Otherwise, the jump host is typed into the site's Connection line, with the address, port, user and key file `ssh` would use for it.
+- `ProxyJump a,b`, with more than one jump host, becomes a chain only when `b` already goes through `a`: because its own `Host` entry has `ProxyJump a`, and it's imported at the same time. Otherwise the site comes over without its jump host.
+- A jump host that itself goes through another server, by its own `ProxyJump` or `ProxyCommand`, can't be typed in alone. Unless it's imported at the same time, or already saved, the site comes over without its jump host.
+
+From a WinSCP export:
+
+- a site's **tunnel** becomes a typed jump host, with its address, port, user, key file and saved password;
+- a site's **SOCKS5** or **HTTP** proxy becomes the site's own proxy, with its address, port, user and saved password;
+- its other proxy kinds, such as SOCKS4, Telnet or a local command, and its FTP proxy settings, can't come over, and the site is tagged "Goes through another server".
+
+FileZilla's proxy is set for the whole app, not for each site, and Cyberduck has none of its own, so their sites come over without one. Set a [default proxy](jump-hosts-and-proxies.md#the-default-proxy) in Sluice if you need one.
+
+An import never changes a site already in Sluice, even when the file now names a jump host for it.
 
 ## What doesn't come over
 
 - **Passwords kept in the Keychain.** Cyberduck keeps its passwords there, so Cyberduck sites come over without them. Sluice asks for each at the site's first connect.
 - **Passwords locked by a master password.** FileZilla and WinSCP can lock saved passwords with one. Sluice doesn't unlock them, so those sites come over without their passwords, and ask at the first connect.
-- **Jump hosts and proxies.** Sluice doesn't connect through another server yet. Sites that use one come over tagged, and connect only if this computer can reach them directly.
+- **Some routes.** An SSH config's `ProxyCommand`, some `ProxyJump` chains, and some of WinSCP's proxy kinds can't come over. Those sites come over without their jump host or proxy, and are listed after the import. See [Jump hosts and proxies](#jump-hosts-and-proxies).
 - **Settings Sluice has no place for.** These are left behind, such as transfer modes, speed limits, character sets, colours, comments, and an FTP account.
 - **Sites Sluice can't connect to.** These are listed as "Not supported", such as Google Drive or Dropbox sites, and S3 sites that use keys from an AWS profile or anonymous access. A site with no host name is listed as "Not supported: no host name".
 
@@ -153,7 +177,7 @@ If any site needs a look, a short sheet opens first. Its title says how many sit
 
 | Heading | What to do |
 | --- | --- |
-| These go through another server, which Sluice can't do yet. They'll connect only if this computer can reach them directly. | Try them. They connect if this computer can reach their servers directly, such as over a VPN. |
+| These go through another server in a way Sluice can't bring over. Set their jump host or proxy in each site's Connection, unless this computer can reach them directly. | In each site's form, open the Connection line, set **Connect through** or **Proxy**, then choose **Save**. See [Jump hosts and proxies](jump-hosts-and-proxies.md). A site this computer can reach directly, such as over a VPN, connects as it is. |
 | Choose the key file in these sites' settings. | In each site's form, choose the key file in **Key file**, then choose **Save**. |
 | These ask for their password at their first connect. | Type the password when Sluice asks. To have Sluice remember it, type it in the site's form with **Save password** ticked, then choose **Save**. |
 | Check these sites' settings. | See [Check this site's settings](troubleshooting.md#check-this-sites-settings). |

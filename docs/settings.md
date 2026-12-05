@@ -42,9 +42,12 @@ The first time you download, **The last folder used** starts in your Downloads f
 | Send keepalives every … seconds | How often Sluice checks that a connection is still there, from 5 to 300 seconds. Three missed replies count as a drop. Untick it to turn keepalives off. | On, 15 seconds |
 | If a connection drops, try to reconnect … times | How many times Sluice tries to reconnect by itself, from 0 to 10. | 5 |
 | Also trust hosts in ~/.ssh/known_hosts | Counts the server keys you already trust in your SSH `known_hosts` file, as well as those you've trusted in Sluice. | On |
+| Default proxy for all sites | The proxy every site follows unless it sets its own: **None**, **Use the system's settings**, **SOCKS5** or **HTTP**. For SOCKS5 and HTTP, fill in **Proxy host** and **Port**, and **User** and **Password** if the proxy asks for a login. Each site can follow it, turn it off, or set its own. See [Jump hosts and proxies](jump-hosts-and-proxies.md#the-default-proxy). | None |
 
 Connection settings count from the next connection, or the next check of a server's key.
 
+The default proxy's password is saved encrypted, like a site's. While one is saved, the **Password** field says "Saved". Untick **Save password** to forget it.
+
 ## Settings for each site
 
-Some settings belong to a site rather than to Sluice: the protocol, the encryption, the server path for WebDAV, the provider, bucket and storage class for S3, **Allow older encryption**, how you log in, and the folder to open. They're in the site's form on the Sites tab. See [Sites](sites.md).
+Some settings belong to a site rather than to Sluice: the protocol, the encryption, the server path for WebDAV, the provider, bucket and storage class for S3, **Allow older encryption**, how you log in, the folder to open, and its jump host and proxy. They're in the site's form on the Sites tab. See [Sites](sites.md).

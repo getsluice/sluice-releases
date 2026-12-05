@@ -182,6 +182,7 @@ On the left, the status bar shows how this tab reaches the server, behind a lock
 - `FTPS`, or `FTP (not encrypted)` behind an open lock for an FTP site with no encryption;
 - `WebDAV`, or `WebDAV (not encrypted)` behind an open lock for a WebDAV site over HTTP;
 - `S3`, or `S3 (not encrypted)` behind an open lock for an S3 site at an `http://` endpoint, then where the storage is: the provider and region, such as `S3 · Amazon S3 · eu-west-2`, Cloudflare R2 alone, or for MinIO or other the endpoint's host and the region;
+- then the route, for a site that goes through a jump host or a proxy: `via bastion`, `via proxy`, or `via bastion and proxy`, as in `SFTP · via bastion · Connected`. See [Jump hosts and proxies](jump-hosts-and-proxies.md#the-status-bar);
 - then **Connecting…**, **Connected**, **Reconnecting…** or **Disconnected**.
 
 On the right, it shows how much of the folder is selected, such as "2 of 6 selected, 34 KB". When the bottom panel is hidden and has something to show, **Show transfers** brings it back, with a summary such as "2 running · 1 waiting".

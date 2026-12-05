@@ -244,6 +244,22 @@ A remembered transfer can also say "This site's bucket or address has changed si
 | The connection to … was lost. | Sluice reconnects by itself. See [Transfers](transfers.md#when-the-connection-drops). |
 | The connection to … dropped before the server answered. | The connection dropped mid-step. Sluice lists the folder again; check whether the change was made. |
 
+## Jump hosts and proxies
+
+| Message | What to do |
+| --- | --- |
+| Sluice couldn't reach the proxy (host):(port). | Check the proxy's address and port, in the site's Connection line or in Settings › Connections, and that you're on the network the proxy is on. Sluice gives up after 20 seconds without an answer. |
+| The proxy didn't accept the user name or password. | Check the proxy's **User** and **Password**. |
+| The proxy wouldn't connect to (host):(port). | The proxy refused to reach that server. Sluice adds the proxy's reason when it gives one, after "It said:". Ask whoever runs the proxy to allow it. |
+| This proxy asks for a kind of login Sluice doesn't support yet. | The proxy wants a login such as NTLM or Kerberos. Use a proxy that takes a user name and a password, or none. |
+| The jump host (name) wouldn't connect to (host):(port). | The jump host refused to forward the connection. Check the site's **Host** and **Port** as the jump host sees them, and that the jump host allows forwarding. |
+| This site's route loops back to itself. Check Connect through. | A jump site goes through this site in turn. Choose another site in **Connect through**. |
+| This site's route has more than 5 jump hosts. | Shorten the chain of sites that go through one another. |
+| The site this one connects through no longer exists. Choose another in Connection. | Its jump site was deleted. Choose another, or save the form to connect directly. |
+| The proxy wouldn't open FTP's transfer connection. Ask for FTP to be allowed, or use SOCKS5 or a jump host. | Some HTTP proxies refuse FTP's transfer connections. See [Jump hosts and proxies](jump-hosts-and-proxies.md#ftp-and-ftps). |
+
+A jump host that can't be reached, or doesn't accept a login, gives the usual messages, naming the jump host. See [Logging in](#logging-in) and [Reaching the server](#reaching-the-server).
+
 ## Files and folders
 
 | Message | What it means |

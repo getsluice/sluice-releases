@@ -213,6 +213,10 @@ The form shows this menu only for Amazon S3 and Cloudflare R2, which offer more 
 
 [S3 storage](s3-storage.md#storage-classes) lists the classes, and explains how to change the class of files already there.
 
+### Connection
+
+At the bottom of the form, a line says how the site is reached, such as "Connection: Direct · default proxy (none)". Click it to choose a jump host to connect through, a saved SFTP or SCP site or one you type in, and a proxy. See [Jump hosts and proxies](jump-hosts-and-proxies.md).
+
 ## Save, Connect and Connect without saving
 
 - **Save** saves the site and says "Saved".
@@ -236,6 +240,11 @@ If a field needs fixing, Sluice marks it and says why:
 | Bucket | A bucket name has 3 to 63 lowercase letters, digits, dots and hyphens |
 | Access key ID | Enter the access key ID |
 | Folder to open after connecting | Use a full path starting with / |
+| Connect through | Choose a site |
+| Jump host | Enter the jump host |
+| Proxy host | Enter the proxy host |
+
+A jump host's **Port**, **User** and **Key file**, and a proxy's **Port**, give the same messages as the site's own.
 
 If the connection fails, the reason shows at the bottom of the form, and everything you typed stays. [Troubleshooting](troubleshooting.md) lists the messages.
 
@@ -257,6 +266,7 @@ Imported sites keep their folders. A folder inside a folder comes over as one fo
 Select it and choose **Delete**, or press ⌘⌫. Sluice asks first, with **Cancel** as the default.
 
 - Deleting a site deletes its saved password too.
+- Sites that went through a deleted site show **Directly** in their Connection line, with the hint "The site this one went through no longer exists." See [Jump hosts and proxies](jump-hosts-and-proxies.md#through-a-saved-site).
 - Deleting a folder moves its sites to the top level. No site is deleted.
 
 ## Keyboard in the list

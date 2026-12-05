@@ -98,6 +98,14 @@ Some older servers and devices offer only older encryption: older SSH methods fo
 
 These older methods are weaker, so turn it on only for a site that needs it. It's set for each site, so your other sites aren't affected. A few of the very oldest methods can't be used at all. When a server offers only those, Sluice says "This server only offers encryption that's too old for Sluice to use."
 
+## Jump hosts and proxies
+
+- A jump host's identity is checked exactly as any SSH server's is, with the same questions and warnings. Sluice then checks the site's own identity, or its certificate, on the real site, as without a jump host. So a jump host can't pass itself off as the site.
+- A proxy sees the address of the server you connect to, or of the jump host, but not your files or passwords on an encrypted connection: SFTP, SCP, FTPS, WebDAV over HTTPS, and S3 over HTTPS. Every site type goes through an HTTP proxy in a tunnel (HTTP CONNECT), so the proxy passes the connection on without taking part in it.
+- On a connection that isn't encrypted, such as plain FTP, the proxy or the jump host can read what passes, as the network could.
+
+See [Jump hosts and proxies](jump-hosts-and-proxies.md).
+
 ## Saved passwords
 
 - Saved passwords and key passphrases are encrypted with your computer's keychain, and stored only on your computer.
@@ -105,6 +113,7 @@ These older methods are weaker, so turn it on only for a site that needs it. It'
 - For a key file, Sluice saves the file's path, not the key itself.
 - An S3 site's secret access key and session token are saved in the same way, when **Save secret** is ticked. Its access key ID is saved with the site, as a username is.
 - Sluice keeps a saved session token only for the access key ID and the address it was saved with. If you change either, Sluice forgets the token, unless you type a new one.
+- A typed jump host's password or key passphrase, a site's proxy password, and the default proxy's password are saved in the same way, when **Save password** is ticked.
 - Deleting a site deletes its saved password or secret too.
 - Sluice never shows a saved password or secret again. In the site's form, the empty field says "Unchanged".
 
@@ -114,7 +123,7 @@ When you edit a file, Sluice keeps a private copy of it on your computer, which 
 
 ## What Sluice sends over the internet
 
-- Sluice connects only to the servers you add to it. For an S3 site, that's the provider's address, or the endpoint you typed. On Amazon S3, it's also the address of each bucket's own region.
+- Sluice connects only to the servers you add to it. For an S3 site, that's the provider's address, or the endpoint you typed. On Amazon S3, it's also the address of each bucket's own region. A site that goes through a jump host or a proxy connects to those too.
 - To tell you about new versions, it asks GitHub for the latest release when it starts and once a day after that. It requests `https://api.github.com/repos/getsluice/sluice-releases/releases/latest` with the header `User-Agent: Sluice/<version>`. To stop it, turn off **Tell me when a new version is available** in Settings › General.
 - It sends no analytics, crash reports or usage data.
 - Your saved sites, settings and the copies of files you're editing stay on your computer.
