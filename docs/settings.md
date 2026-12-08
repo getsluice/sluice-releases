@@ -37,6 +37,8 @@ The first time you download, **The last folder used** starts in your Downloads f
 
 ## Connections
 
+![Settings, Connections: keepalives every 15 seconds, 5 reconnect tries, hosts in known_hosts trusted, and a default SOCKS5 proxy](images/settings-connections.png)
+
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Send keepalives every … seconds | How often Sluice checks that a connection is still there, from 5 to 300 seconds. Three missed replies count as a drop. Untick it to turn keepalives off. | On, 15 seconds |

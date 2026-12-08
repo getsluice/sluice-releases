@@ -8,6 +8,8 @@ Nothing changes until you set one up. A new site connects directly, and the defa
 
 ## The Connection line
 
+![The site form for a Database site on db.internal, with its Connection line open: Connect through Bastion, and the Proxy menu greyed out with the hint Set by Bastion](images/site-form-jump.png)
+
 At the bottom of each site's form, a line says how the site is reached, such as "Connection: Direct · default proxy (none)". Click it to open it. It opens by itself for a site that has a jump host or a proxy of its own, and when one of its fields needs fixing.
 
 The line reads, for example:
@@ -65,6 +67,8 @@ With a typed jump host, the proxy carries the connection to the jump host, and t
 If a proxy password isn't saved, Sluice asks for it once when a tab connects, with the title "Password for the proxy", then the proxy's host and port.
 
 ## The default proxy
+
+![Settings, Connections: Default proxy for all sites set to SOCKS5, with the proxy host proxy.example.com, port 1080 and the user shop](images/settings-connections.png)
 
 **Default proxy for all sites**, in Settings › Connections, is the proxy every site follows unless it sets its own. It offers **None**, which it starts as, **Use the system's settings**, **SOCKS5** and **HTTP**, with the same fields as a site's. Each site can follow it, turn it off with **None**, or set its own.
 
