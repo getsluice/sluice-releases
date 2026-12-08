@@ -143,6 +143,7 @@ The next time Sluice opens, the Sites tab shows a banner, such as "3 S3 transfer
 - **Continue** puts their rows back in the Transfers tab, and their sites connect.
 - **Later** hides the banner until you next open Sluice.
 - **Discard** asks first, then forgets them, and clears the parts already sent from S3. It asks, for example, "Discard these 3 S3 transfers? Parts already sent are cleared from S3." For a folder rename, it adds "A folder rename stays split, with some files under the old name and some under the new." **Cancel** is the default.
+- If S3 can't be reached, or refuses to clear an upload's parts, Discard keeps that upload, so its storage isn't left behind unseen. The banner comes back with it, saying why, such as "Sluice couldn't clear its parts from S3, so it's still here. You don't have permission to do that here." Discard it again later, or clear it under **Unfinished uploads** in the bucket's Properties. See [S3 storage](s3-storage.md#unfinished-uploads).
 
 When they continue:
 

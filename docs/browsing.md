@@ -122,7 +122,8 @@ In the file list:
 
 - **Modified** is when S3 got the file. A folder has no time, so its **Modified** is empty. A bucket shows when it was made.
 - **Class** shows each file's storage class, such as "Standard" or "Glacier Deep Archive". For an archived file, it shows its state first, such as "Archived · Glacier Flexible Retrieval". See [S3 storage](s3-storage.md#archived-files).
-- A big folder is listed in parts. While it loads, the list says how far it has got, such as "Listing… 23,000 so far", and the files show once it's done.
+- A big folder is listed in parts. While it loads, the list says how far it has got, such as "Listing… 23,000 so far", and the files show once it's done. When a folder that's already shown is listed again, its files stay in view, and the count shows at the bottom right of the list.
+- Closing a tab stops its listing, and the requests it would still make.
 
 ## New folders, new files, renaming and deleting
 

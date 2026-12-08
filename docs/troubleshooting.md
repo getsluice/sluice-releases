@@ -71,6 +71,7 @@ Sluice follows a server's redirect only when it stays on the same server, with t
 | Message | What to do |
 | --- | --- |
 | The server tried to send Sluice to (address), another address. If that's the right one, put it in this site's settings. | The server sent Sluice to another server or another port. If you know the address is right, put it in the site: you can paste the whole address into **Host**. If you don't recognise the address, leave the site as it is, and ask the server's administrator. |
+| The server tried to send Sluice to another address, but didn't say which. Check this site's settings. | The server sent Sluice elsewhere without naming the address. On S3, check the site's **Region** and **Endpoint**. |
 | The server tried to send Sluice to (address), which isn't encrypted, so Sluice stopped. | The site uses HTTPS, and the server tried to move the connection to plain HTTP. This is usually a mistake in the server's settings, so tell its administrator. Sluice never follows such a redirect. |
 | The server sends Sluice to (address), its encrypted address. Choose HTTPS (recommended) for this site. | Choose **HTTPS (recommended)** in the site's **Encryption** menu. The port moves to 443, unless you've typed a port of your own. If the address in the message names another port, type that port. |
 | The server sent Sluice from address to address too many times. | The server redirected Sluice more than five times in a row. Check the **Server path**, and tell the server's administrator if it keeps happening. |
@@ -256,7 +257,9 @@ A remembered transfer can also say "This site's bucket or address has changed si
 | This site's route loops back to itself. Check Connect through. | A jump site goes through this site in turn. Choose another site in **Connect through**. |
 | This site's route has more than 5 jump hosts. | Shorten the chain of sites that go through one another. |
 | The site this one connects through no longer exists. Choose another in Connection. | Its jump site was deleted. Choose another, or save the form to connect directly. |
+| The site this one connects through, (name), isn't an SFTP or SCP site any more. Choose another in Connection. | Its jump site was changed to FTP, WebDAV or S3, which can't be a jump host. Choose another site in **Connect through**, or change that site back. |
 | The proxy wouldn't open FTP's transfer connection. Ask for FTP to be allowed, or use SOCKS5 or a jump host. | Some HTTP proxies refuse FTP's transfer connections. See [Jump hosts and proxies](jump-hosts-and-proxies.md#ftp-and-ftps). |
+| The proxy wouldn't open FTP's transfer connection. Ask for FTP to be allowed, or use a jump host. | The same, from a SOCKS5 proxy. |
 
 A jump host that can't be reached, or doesn't accept a login, gives the usual messages, naming the jump host. See [Logging in](#logging-in) and [Reaching the server](#reaching-the-server).
 

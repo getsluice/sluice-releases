@@ -37,6 +37,7 @@ A saved jump site is reached exactly as it connects on its own: through its own 
 - While **Connect through** names a saved site, this site's **Proxy** menu is greyed out, with the hint "Set by", then the jump site's name. To change the proxy, change the jump site's.
 - A jump site can itself go through another one. Sluice follows each site's **Connect through**, up to 5 jump hosts. With more, it says "This site's route has more than 5 jump hosts."
 - A site that would loop back to this one is greyed out in the menu, with the tooltip "This would loop back to this site."
+- If the jump site is changed to FTP, WebDAV or S3, which can't be jump hosts, it's treated as gone in the same way, and the hint names it, such as "bastion isn't an SFTP or SCP site any more."
 - If the jump site is deleted, **Connect through** shows **Directly**, with the hint "The site this one went through no longer exists." Until you save the form, connecting says "The site this one connects through no longer exists. Choose another in Connection." Choose another site, or save the form as it is to connect directly.
 
 ### One connection for many sites

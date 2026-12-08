@@ -59,6 +59,8 @@ If the file's copy changes while you have unsaved changes, such as after **Keep 
 
 Before each upload, Sluice checks the file on the server. If someone has changed it since you opened it, or since your last upload, Sluice stops before overwriting it, and asks.
 
+After each upload, Sluice also checks that the file on the server is the one it just sent. If another program wrote the file in that moment, Sluice notices, and asks at your next save instead of overwriting that change. Over WebDAV and S3, it checks the version the server gave your upload; on other servers, the file's size.
+
 On S3 sites, the check is part of the save itself: S3 refuses the save if the file has changed. With a server that doesn't take that kind of save, Sluice looks at the file just before it saves instead. In a bucket with versioning, each save adds a new version.
 
 > **“index.php” changed on the server**
