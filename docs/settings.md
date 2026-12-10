@@ -11,6 +11,11 @@ Open Settings with ⌘, (Sluice › Settings…). It has four panes: **General**
 | Appearance | **Light**, **Dark**, or **Match Mac**, which follows your computer's appearance. | Light |
 | Show hidden files | Shows files and folders whose names start with a dot, in every tab and in the folder tree. ⇧⌘. does the same. | Off |
 | Tell me when a new version is available | Checks GitHub for a new version when Sluice starts and once a day after that. Turn it off to stop the check. | On |
+| Command line: Allow the sluice command | Lets the `sluice` command open your saved sites and edit server files from the terminal. While it's on, programs you run can use your saved sites through Sluice. See [Command line](command-line.md). | Off |
+
+Below the command line setting, **Install the sluice Command…** adds the command to `/usr/local/bin` and ticks **Allow the sluice command**. Once it's installed, the button is **Remove the sluice Command**. The note under the button says whether the command is installed, and where.
+
+![Settings, General: Appearance Light, Show hidden files and the new-version check ticked, and the command line allowed, with Install the sluice Command…](images/settings-general.png)
 
 **Show Deleted Files**, for S3 sites, is in the View menu rather than here. It's off until you turn it on. See [S3 storage](s3-storage.md#deleted-files).
 

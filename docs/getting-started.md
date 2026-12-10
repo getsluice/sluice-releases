@@ -72,4 +72,6 @@ Sluice checks for a new version when it starts and once a day after that. When t
 
 To update, download the new `Sluice.dmg` and drag Sluice to the Applications folder, replacing the old one. Your sites, settings, saved passwords and S3 secrets are kept, because Sluice stores them outside the app. Then confirm the new version with **Open Anyway**, as above, and choose **Always Allow** if macOS asks about the keychain again.
 
+If you use the `sluice` command, open the new version from the Applications folder once, and confirm it, before your next command. Until then, macOS may stop the command from starting it.
+
 To stop the check, turn off **Tell me when a new version is available** in Settings › General.

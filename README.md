@@ -38,6 +38,7 @@ The [user guide](docs/README.md) explains how to use Sluice:
 - [Transfers](docs/transfers.md)
 - [S3 storage](docs/s3-storage.md)
 - [Terminal and Find](docs/terminal-and-find.md)
+- [Command line](docs/command-line.md)
 - [Settings](docs/settings.md)
 - [Security and privacy](docs/security-and-privacy.md)
 - [Troubleshooting](docs/troubleshooting.md)

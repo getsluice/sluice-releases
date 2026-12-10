@@ -351,6 +351,43 @@ The full message ends with "Choose an export with Choose a File…", because Slu
 
 When this shows in the Import Sites sheet, nothing was imported, because Sluice couldn't use your keychain for the passwords. Choose **Always Allow** if macOS asks about the keychain, then import again. Or untick **Bring saved passwords**, and import the sites without their passwords.
 
+## Command line
+
+[Command line](command-line.md) explains the `sluice` command.
+
+### "command not found: sluice"
+
+- Install the command: Settings › General › **Install the sluice Command…**. Then open a new terminal window.
+- If the note under the button says "The command can't find Sluice. Install it again.", Sluice was moved or renamed after the command was installed. Choose **Install the sluice Command…** again.
+- If it says "Installed for another copy of Sluice.", the command starts a different copy. Install it from the copy you use, in the Applications folder.
+- If it says "Another program already uses the name sluice.", another program has `/usr/local/bin/sluice`, and Sluice leaves it alone. Remove or rename that program yourself if you'd rather have Sluice's.
+
+### "The sluice command is off. Turn it on in Sluice › Settings › General."
+
+Tick **Allow the sluice command** in Settings › General.
+
+### The command can't start Sluice after an update
+
+macOS asks you to confirm each new version of Sluice, and it can't ask while the command starts Sluice in the background. Open the new version from the Applications folder once, confirm it as in [macOS says it can't check Sluice](#macos-says-it-cant-check-sluice), then try the command again. Until then, the command may say "Sluice couldn't be started", or macOS may stop it.
+
+### Messages
+
+| Message | What it means |
+| --- | --- |
+| No saved site is called "…". Run sluice sites to see them. | Check the name with `sluice sites`. Put a name with spaces in quotes. |
+| More than one site is called "…": … Rename one in Sluice to tell them apart. | Two sites have the same name. Rename one in its site's form. |
+| sluice edit needs a terminal. | `sluice edit` was run from a script, or with its output sent elsewhere. Run it in a terminal window. |
+| … is already open in … Finish there first. | The file is open for editing in the window, another app or another terminal. Finish there, or choose **Stop** in the Editing tab. |
+| … has changes that haven't reached the server yet. Open Sluice to upload or discard them. | Choose **Upload** or **Discard** for it in the Editing tab, then try again. |
+| … is open in nano from the command line. Finish there first. | Shown in Sluice's window. Quit the editor in the terminal first. If you closed that terminal window, the message stops once Sluice sees the command has gone. |
+| … isn't a text file, so it can't be edited in the terminal. | Edit it from Sluice's window instead. |
+| That file or folder no longer exists. | The path isn't on the server. Check it, and remember that a path not starting with `/` or `~` is from the site's start folder. The command doesn't create files. |
+| The editor "…" couldn't be run (exit 127). | The editor named in `VISUAL` or `EDITOR` isn't installed, or isn't on your PATH. Fix the setting, or remove it to use nano. Nothing was changed. |
+| … returned straight away, so Sluice keeps editing … | Your editor handed the file to a window. See [Editors that return straight away](command-line.md#editors-that-return-straight-away). |
+| This sluice command belongs to Sluice …, but Sluice … is running. Quit Sluice and try again. | An older Sluice is still running after an update. Quit it, and the command starts the new one. |
+| Sluice couldn't be started: … | See [The command can't start Sluice after an update](#the-command-cant-start-sluice-after-an-update). If the reason names a file, see [Sluice's own files](#sluices-own-files). |
+| Move Sluice to your Applications folder first, then install the command. | Shown in Settings. Drag Sluice to the Applications folder, open it from there, and install again. |
+
 ## Sluice's own files
 
 - "Your saved sites file was damaged, so Sluice started a new one. The old file was kept at …" shows on the Sites tab. The message says where the old file is.

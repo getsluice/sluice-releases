@@ -6,6 +6,8 @@
 
 Double-click a file in the file list. You can also select one or more files and press F4, choose **Edit** on the toolbar, or right-click and choose **Edit**. With one file selected, Return opens it too.
 
+From the terminal, `sluice edit site:path` opens a server file in your terminal's editor, such as nano or vim. See [Command line](command-line.md).
+
 Sluice downloads a private copy of the file to your computer and opens it in your editor. While it downloads, the **Editing** tab of the bottom panel says "Opening…" with how far it has got. Once it's open, the file is tagged in the file list with its editor, such as "Editing in VS Code".
 
 ## Which app opens it
@@ -92,6 +94,7 @@ How editing ends depends on the editor.
 
 - **Built-in editor**: close its window. Editing ends once the last save has been uploaded, unless the file is open in another app too.
 - **VS Code**: close the file's tab, or quit VS Code. Sluice sees VS Code close the file, and editing ends once the last save has been uploaded. For 24 hours afterwards, or until Sluice quits, Sluice keeps the copy and still watches it. If VS Code opens the file again and you save it, editing picks up where it left off.
+- **Your terminal's editor** (`sluice edit`): quit the editor. The command uploads anything not yet uploaded and says how each file went. See [Command line](command-line.md#when-you-quit-the-editor).
 - **Any other app**: Sluice can't tell when another app closes a file. Choose **Stop** in the Editing tab when you're done.
 
 You can choose **Stop** in the Editing tab for any file. When nothing is left to upload, Sluice removes its copy.

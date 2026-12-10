@@ -121,6 +121,16 @@ See [Jump hosts and proxies](jump-hosts-and-proxies.md).
 
 When you edit a file, Sluice keeps a private copy of it on your computer, which only your user account can read. When you stop editing, and nothing is left to upload, Sluice removes the copy. If you keep the server's version after a change on the server, your version goes to the Trash, not away for good.
 
+## The sluice command
+
+The [`sluice` command](command-line.md) talks to Sluice through a private connection on your computer that only your user account can use.
+
+- **It's off until you turn it on**, in Settings › General.
+- **While it's on, any program you run can use your saved sites through Sluice**, as the command does. Sluice can't tell the `sluice` command from another program running as you. Such a program can open and edit files on your saved servers, connect to them, and answer Sluice's questions, such as whether to trust a server's key.
+- **It can't read your saved passwords or secrets.** Sluice never sends them to the command, and never prints them. A password you type at the command's prompt goes only to Sluice.
+- Programs running as you can already read your files and SSH keys, so this is the same trust you already give them. If you don't want them to reach your servers through Sluice, leave the command off, or untick **Allow the sluice command** when you're done.
+- Files you edit with the command use the same private copies as any edit, described above.
+
 ## What Sluice sends over the internet
 
 - Sluice connects only to the servers you add to it. For an S3 site, that's the provider's address, or the endpoint you typed. On Amazon S3, it's also the address of each bucket's own region. A site that goes through a jump host or a proxy connects to those too.
