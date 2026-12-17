@@ -126,8 +126,11 @@ When you edit a file, Sluice keeps a private copy of it on your computer, which 
 The [`sluice` command](command-line.md) talks to Sluice through a private connection on your computer that only your user account can use.
 
 - **It's off until you turn it on**, in Settings › General.
-- **While it's on, any program you run can use your saved sites through Sluice**, as the command does. Sluice can't tell the `sluice` command from another program running as you. Such a program can open and edit files on your saved servers, connect to them, and answer Sluice's questions, such as whether to trust a server's key.
+- **While it's on, any program you run can use your saved sites through Sluice**, as the command does. Sluice can't tell the `sluice` command from another program running as you. Such a program can read, change and delete files on your saved servers, run commands there, and answer Sluice's questions, such as whether to trust a server's key.
 - **It can't read your saved passwords or secrets.** Sluice never sends them to the command, and never prints them. A password you type at the command's prompt goes only to Sluice.
+- **Each site can limit that**, with **Command line access** in its form: **Full**, **Read only** or **Off**. See [What each site allows](command-line.md#what-each-site-allows). **Read only** still lets a program read every file you can, including ones that hold passwords, such as `.env`. Choose **Off** for a site no program should read.
+- **The limit guards against mistakes. It isn't a lock.** It holds for the `sluice` command and the saved site it's set on. A program running as you could reach the server some other way, for example with your SSH keys, through another saved site for the same server, or by changing Sluice's own files.
+- After a command, Sluice stays connected to its site for five minutes. During that time, another command can use the site without logging in again.
 - Programs running as you can already read your files and SSH keys, so this is the same trust you already give them. If you don't want them to reach your servers through Sluice, leave the command off, or untick **Allow the sluice command** when you're done.
 - Files you edit with the command use the same private copies as any edit, described above.
 

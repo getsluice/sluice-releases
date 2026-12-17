@@ -269,7 +269,7 @@ A jump host that can't be reached, or doesn't accept a login, gives the usual me
 | --- | --- |
 | You don't have permission to do that here. | The server didn't allow it for your account. |
 | You don't have permission to open this folder. | Your account can't list this folder. |
-| That file or folder no longer exists. | It was moved or deleted, perhaps by someone else. Choose Refresh. |
+| There's no file or folder there. It may have been moved or deleted. | Someone else may have moved or deleted it. Choose Refresh. |
 | An item with that name already exists. | Choose another name. |
 | There isn't enough space on this Mac's disk. | Free some space on your computer, then retry. |
 | The server sent this name in a form Sluice can't send back, so Sluice can't open, rename or change it. | The name's characters can't be sent back to the server as they came. |
@@ -381,7 +381,22 @@ macOS asks you to confirm each new version of Sluice, and it can't ask while the
 | … has changes that haven't reached the server yet. Open Sluice to upload or discard them. | Choose **Upload** or **Discard** for it in the Editing tab, then try again. |
 | … is open in nano from the command line. Finish there first. | Shown in Sluice's window. Quit the editor in the terminal first. If you closed that terminal window, the message stops once Sluice sees the command has gone. |
 | … isn't a text file, so it can't be edited in the terminal. | Edit it from Sluice's window instead. |
-| That file or folder no longer exists. | The path isn't on the server. Check it, and remember that a path not starting with `/` or `~` is from the site's start folder. The command doesn't create files. |
+| There's no file or folder there. It may have been moved or deleted. | The path isn't on the server. Check it, and remember that a path not starting with `/` or `~` is from the site's start folder. The command doesn't create files. |
+| … is still listed as open in … Stop it in Sluice's Editing tab first. | An editor that returned straight away left the file open in Sluice. Choose **Stop** for it in the Editing tab. |
+| … is Read only for the command line. / … is Off for the command line. | The site's **Command line access** doesn't allow that. Change it in the site's form. See [What each site allows](command-line.md#what-each-site-allows). |
+| … is reached through …, which is Off for the command line. | The site's jump host is set to **Off**. Change the jump host's **Command line access**, not this site's. |
+| … asked for a password, and this command can't ask you. | A script can't type one. Save the password in the site's form, or connect to the site in Sluice's window and leave it open. |
+| …'s identity hasn't been checked yet. / …'s identity has changed since you last connected. | Connect to the site in Sluice's window and check the server's key or certificate there. |
+| … has changed, and Sluice is still connected to where it was. | You changed the site's address, but a tab or a transfer is still on the old server. The command won't work on the wrong one. Close the site's tabs in Sluice, then run the command again. |
+| sluice: the output couldn't be written (…). | What the command printed couldn't be saved, for example because the disk is full. `ENOSPC` means exactly that. |
+| … didn't connect within a minute. | A script gave up waiting. Look in Sluice's window for a question. |
+| Your computer may be asking whether Sluice can use … | macOS asks once before an app uses Documents, Desktop or Downloads. Allow it, then run the command again. |
+| … is already in … To replace it, add --if-exists overwrite. | A file with that name is there, and a script can't be asked. See [When a file is already there](command-line.md#when-a-file-is-already-there). |
+| … isn't a folder on … | The folder you named isn't there, and the command never makes one up. Check the path, or make it with `sluice mkdir`. |
+| Sluice doesn't delete … from the command line. | It's the server's top level, your login folder or a folder above it, or an S3 bucket. Name what's inside it instead. |
+| The connection dropped while the command was running. It may or may not have finished. | Check on the server before you run the command again. |
+| … doesn't allow commands. / sluice run needs an SSH site, and … isn't one. | `sluice run` works on SFTP and SCP sites whose server lets you run commands. |
+| Sluice quit before it answered. The command may or may not have finished. | Sluice was quit while the command was working. Check, then run it again. |
 | The editor "…" couldn't be run (exit 127). | The editor named in `VISUAL` or `EDITOR` isn't installed, or isn't on your PATH. Fix the setting, or remove it to use nano. Nothing was changed. |
 | … returned straight away, so Sluice keeps editing … | Your editor handed the file to a window. See [Editors that return straight away](command-line.md#editors-that-return-straight-away). |
 | This sluice command belongs to Sluice …, but Sluice … is running. Quit Sluice and try again. | An older Sluice is still running after an update. Quit it, and the command starts the new one. |
