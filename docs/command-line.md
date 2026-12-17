@@ -2,7 +2,7 @@
 
 [User guide](README.md) › Command line
 
-The `sluice` command works with your saved sites from the terminal: it lists, copies, moves and deletes files, runs commands on your servers, and edits server files in your terminal's editor. You name a site, and Sluice logs in with what you saved, so a password never appears in the command. It works for scripts and other programs too.
+The `sluice` command works with your saved sites from the terminal: it lists, copies, moves and deletes files, runs commands on your servers, and edits server files in your terminal's editor. You name a site, and Sluice logs in with what you saved, so a password never appears in the command. It works for scripts, AI tools and other programs too.
 
 ## Turn it on
 
@@ -113,6 +113,19 @@ Choose **Read only** for a server you only want to look at from the terminal, an
 - **A script is never asked anything.** When there's no terminal to ask in, or with `--no-input`, a command that would need an answer stops and says what to do instead. For example: "shop's identity hasn't been checked yet. Connect to it once in Sluice."
 - To let a script use a site that asks for a login code, connect to it in Sluice's window and leave it open. The script then uses the same connection.
 - **`sluice cat`** gives a file's exact bytes to a pipe or a file. At a terminal, it shows control characters as `^X`, so a file can't change how your terminal behaves.
+
+## With AI tools
+
+An AI tool that can run commands on your computer can work on your servers with `sluice`. You don't give it a login: it names a site, and Sluice logs in.
+
+1. Choose what each site allows first, as above. **Read only** is a good start for a server you want help looking at. Give **Full** to the ones it may change.
+2. Tell the tool about the command, for example: "Use the `sluice` command to work on my servers. Run `sluice help` first."
+
+Keep in mind:
+
+- **What a tool reads, it sends to the company that runs it.** That includes files it prints with `sluice cat`, and they can hold passwords. Set a site to **Off** if its files mustn't leave your computer and the server.
+- Sluice never gives the tool your saved passwords.
+- Sluice can't tell the tool from you, so a site's access holds for both. It also can't stop a tool that reaches the server another way, such as with your SSH keys.
 
 ## Editing in the terminal
 

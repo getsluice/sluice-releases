@@ -130,6 +130,7 @@ The [`sluice` command](command-line.md) talks to Sluice through a private connec
 - **It can't read your saved passwords or secrets.** Sluice never sends them to the command, and never prints them. A password you type at the command's prompt goes only to Sluice.
 - **Each site can limit that**, with **Command line access** in its form: **Full**, **Read only** or **Off**. See [What each site allows](command-line.md#what-each-site-allows). **Read only** still lets a program read every file you can, including ones that hold passwords, such as `.env`. Choose **Off** for a site no program should read.
 - **The limit guards against mistakes. It isn't a lock.** It holds for the `sluice` command and the saved site it's set on. A program running as you could reach the server some other way, for example with your SSH keys, through another saved site for the same server, or by changing Sluice's own files.
+- **An AI tool sends what it reads to the company that runs it**, including files it reads through the command. See [With AI tools](command-line.md#with-ai-tools).
 - After a command, Sluice stays connected to its site for five minutes. During that time, another command can use the site without logging in again.
 - Programs running as you can already read your files and SSH keys, so this is the same trust you already give them. If you don't want them to reach your servers through Sluice, leave the command off, or untick **Allow the sluice command** when you're done.
 - Files you edit with the command use the same private copies as any edit, described above.
