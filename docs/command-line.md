@@ -4,6 +4,8 @@
 
 The `sluice` command works with your saved sites from the terminal: it lists, copies, moves and deletes files, runs commands on your servers, and edits server files in your terminal's editor. You name a site, and Sluice logs in with what you saved, so a password never appears in the command. It works for scripts, AI tools and other programs too.
 
+To work in a full screen instead, with your sites and their files as lists, type `sluice` on its own: see [Full screen in the terminal](full-screen.md).
+
 ## Turn it on
 
 1. Open Settings › General.
@@ -20,6 +22,7 @@ To take the command away, choose **Remove the sluice Command**, which removes on
 
 | Command | What it does |
 | --- | --- |
+| `sluice` | Opens your sites in a [full screen](full-screen.md). `sluice shop` opens one at once, and `sluice shop:/var/www` at a folder. |
 | `sluice ls site:path` | Lists a folder. Without a path, the site's start folder. `-a` shows names starting with a dot too. |
 | `sluice cat site:path` | Prints a file. Name several to print them one after another. |
 | `sluice get site:path [local]` | Downloads files and folders. |
@@ -28,6 +31,7 @@ To take the command away, choose **Remove the sluice Command**, which removes on
 | `sluice mv site:path site:path` | Renames or moves a file or folder. It never overwrites. |
 | `sluice rm site:path` | Deletes a file. `-r` deletes folders too. |
 | `sluice run site -- command` | Runs a command on the server. |
+| `sluice shell site` | Opens a shell on the server in this terminal. `sluice shell site:/path` opens it in that folder. |
 | `sluice edit site:path` | Edits a server file in this terminal. Every save uploads. Name several files to edit them together. |
 | `sluice open site:path` | Brings Sluice forward with the site open in a new tab, at that folder. A file opens its folder with the file selected. |
 | `sluice open` | Brings Sluice forward on its Sites tab. |
@@ -91,6 +95,12 @@ To decide beforehand, add `--if-exists overwrite`, `skip`, `rename` or `newer`. 
 - **Stopping it:** Ctrl-C interrupts the command on the server too. A few servers ignore that.
 - **If the connection drops,** nobody knows whether the command finished, and Sluice says so. It never runs a command twice.
 
+## A shell on the server
+
+`sluice shell shop` opens a shell on the server in your terminal, already logged in, in your login folder. Name a folder to start there: `sluice shell shop:/var/www`. Type `exit` to leave it.
+
+It works on SFTP and SCP sites, needs **Full** access, and needs a terminal, so a script uses `sluice run` instead. Four shells can be open on one server at a time, the window's terminals included. It exits with the shell's own code, or with 255 when Sluice couldn't open it or the connection dropped.
+
 ## What each site allows
 
 While the command is on, each saved site has **Command line access** in its form, below **Folder to open after connecting**:
@@ -100,7 +110,7 @@ While the command is on, each saved site has **Command line access** in its form
 | Access | What the command can do there |
 | --- | --- |
 | **Full** | Everything. Sites start with this. |
-| **Read only** | `ls`, `cat`, `get` and `open`. Nothing that changes the server, so no `edit` or `run`. |
+| **Read only** | `ls`, `cat`, `get` and `open`. Nothing that changes the server, so no `edit`, `run` or `shell`. |
 | **Off** | Nothing, and no other site is reached through it as a jump host. |
 
 It holds for everyone who uses the command: you, your scripts and other programs. Sluice's window is never limited. A change holds from the next command.
@@ -213,7 +223,7 @@ The first command after a new version can take a few seconds while macOS checks 
 
 ## Tab completion
 
-In zsh, Tab completes the commands after `sluice`, then the names of your sites, and files on your computer for `get` and `put`. It doesn't complete paths on the server. It reads a list of names only, which Sluice keeps up to date while the command is on, and it never starts Sluice.
+In zsh, Tab completes the commands and the names of your sites after `sluice`, then site names after a command, and files on your computer for `get` and `put`. It doesn't complete paths on the server. It reads a list of names only, which Sluice keeps up to date while the command is on, and it never starts Sluice.
 
 If Tab doesn't complete, add this line to `~/.zshrc` and open a new terminal window:
 
@@ -235,7 +245,7 @@ The command exits with:
 | 5 | The site's **Command line access** doesn't allow it. |
 | 130 | Interrupted with Ctrl-C, or you answered no. |
 
-`sluice run` exits with the server command's own code, so a script can check it. It exits with 128 plus the signal's number when a signal ended the command, and with 255 when Sluice couldn't run it.
+`sluice run` exits with the server command's own code, so a script can check it, and `sluice shell` with the shell's. `sluice run` exits with 128 plus the signal's number when a signal ended the command, and with 255 when Sluice couldn't run it.
 
 Results go to standard output, and progress and questions to standard error.
 

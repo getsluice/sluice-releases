@@ -353,7 +353,7 @@ When this shows in the Import Sites sheet, nothing was imported, because Sluice 
 
 ## Command line
 
-[Command line](command-line.md) explains the `sluice` command.
+[Command line](command-line.md) explains the `sluice` command, and [Full screen in the terminal](full-screen.md) what `sluice` on its own opens.
 
 ### "command not found: sluice"
 
@@ -370,13 +370,34 @@ Tick **Allow the sluice command** in Settings › General.
 
 macOS asks you to confirm each new version of Sluice, and it can't ask while the command starts Sluice in the background. Open the new version from the Applications folder once, confirm it as in [macOS says it can't check Sluice](#macos-says-it-cant-check-sluice), then try the command again. Until then, the command may say "Sluice couldn't be started", or macOS may stop it.
 
+### `sluice` prints its help instead of opening the full screen
+
+It opens only in a terminal window. In a script, with its output sent elsewhere, or with `--json` or `--no-input`, it prints the help. Some editors' built-in terminals set `TERM=dumb`, which can't show a full screen.
+
+### The terminal looks wrong after Sluice ended
+
+Type `reset` and press Enter, even if you can't see what you type. This can happen only when Sluice's process was killed outright, or the computer stopped it.
+
 ### Messages
 
 | Message | What it means |
 | --- | --- |
+| There's no command or site called "…". | Check the site's name with `sluice sites`. Put a name with spaces in quotes. |
+| Unknown command "…". To list a site's files: sluice ls … | You named a site where there's no terminal to show the full screen. Use `sluice ls`. |
+| Sluice needs at least 60 × 16 here. | Make the terminal window bigger. Nothing is lost meanwhile. |
+| Sluice has quit. Enter starts it again, q quits. | Sluice was quit while the full screen was open. |
+| That works on the server's side. | That key does nothing on this computer's files. Press the left arrow first. |
+| … can't be read: this computer doesn't allow it. | Your account, or your computer's privacy settings, keep your terminal out of that folder. macOS asks once before a terminal reads Documents, Desktop or Downloads. |
+| Command line access can only be raised in Sluice's window. / … is limited for the command line, so … | See [Add and change sites](full-screen.md#add-and-change-sites). |
+| … is the same server and is Read only, so this can't have more. | Another saved site for the same address and login is limited. Change that site in Sluice's window, or give this one the same access. |
+| … is Off for the command line, so no site here can connect through the same server. | A jump host typed in the site has the address and login of a site that is **Off**. |
+| … connects through …, so …'s connection can only be changed in Sluice's window. | Passwords of the sites that go through it would cross the new connection. |
+| type it again | Shown in place of a saved password: the site now connects in another way, so Sluice forgets the old password when you save. |
+| … is already in … Copy it again to choose what to do. | You tried a failed copy again, and the file is there now. Start the copy anew, and Sluice asks. |
+| The pager "…" couldn't be run. | The pager named in `PAGER` isn't installed. Fix it, or remove it to use `less`. |
 | No saved site is called "…". Run sluice sites to see them. | Check the name with `sluice sites`. Put a name with spaces in quotes. |
 | More than one site is called "…": … Rename one in Sluice to tell them apart. | Two sites have the same name. Rename one in its site's form. |
-| sluice edit needs a terminal. | `sluice edit` was run from a script, or with its output sent elsewhere. Run it in a terminal window. |
+| sluice edit needs a terminal. / sluice shell needs a terminal. | It was run from a script, or with its output sent elsewhere. Run it in a terminal window. |
 | … is already open in … Finish there first. | The file is open for editing in the window, another app or another terminal. Finish there, or choose **Stop** in the Editing tab. |
 | … has changes that haven't reached the server yet. Open Sluice to upload or discard them. | Choose **Upload** or **Discard** for it in the Editing tab, then try again. |
 | … is open in nano from the command line. Finish there first. | Shown in Sluice's window. Quit the editor in the terminal first. If you closed that terminal window, the message stops once Sluice sees the command has gone. |
@@ -395,7 +416,8 @@ macOS asks you to confirm each new version of Sluice, and it can't ask while the
 | … isn't a folder on … | The folder you named isn't there, and the command never makes one up. Check the path, or make it with `sluice mkdir`. |
 | Sluice doesn't delete … from the command line. | It's the server's top level, your login folder or a folder above it, or an S3 bucket. Name what's inside it instead. |
 | The connection dropped while the command was running. It may or may not have finished. | Check on the server before you run the command again. |
-| … doesn't allow commands. / sluice run needs an SSH site, and … isn't one. | `sluice run` works on SFTP and SCP sites whose server lets you run commands. |
+| … doesn't allow commands. / sluice run needs an SSH site, and … isn't one. / sluice shell needs an SSH site, and … isn't one. | These work on SFTP and SCP sites whose server lets you run commands. |
+| Four terminals are already open on this server. Close one to open another. | The window's terminals count too. |
 | Sluice quit before it answered. The command may or may not have finished. | Sluice was quit while the command was working. Check, then run it again. |
 | The editor "…" couldn't be run (exit 127). | The editor named in `VISUAL` or `EDITOR` isn't installed, or isn't on your PATH. Fix the setting, or remove it to use nano. Nothing was changed. |
 | … returned straight away, so Sluice keeps editing … | Your editor handed the file to a window. See [Editors that return straight away](command-line.md#editors-that-return-straight-away). |

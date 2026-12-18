@@ -1,8 +1,8 @@
 # Sluice user guide
 
-Sluice is a free file manager for your servers. It connects over SFTP, SCP, FTP, FTPS and WebDAV, and to Amazon S3 and S3-compatible storage. It opens files in its built-in editor or VS Code, with every save uploaded straight back to the server. It can connect through jump hosts and proxies, bring over the sites you've saved in other apps, and open sites and edit server files from the terminal with the `sluice` command.
+Sluice is a free file manager for your servers. It connects over SFTP, SCP, FTP, FTPS and WebDAV, and to Amazon S3 and S3-compatible storage. It opens files in its built-in editor or VS Code, with every save uploaded straight back to the server. It can connect through jump hosts and proxies, bring over the sites you've saved in other apps, and work on your servers from the terminal with the `sluice` command, in a full screen or one command at a time.
 
-This guide is for Sluice 1.9. Sluice is currently for macOS.
+This guide is for Sluice 1.10. Sluice is currently for macOS.
 
 ## Pages
 
@@ -16,9 +16,10 @@ This guide is for Sluice 1.9. Sluice is currently for macOS.
 8. [S3 storage](s3-storage.md): storage classes, bringing files back from Glacier, versions, deleted files, and unfinished uploads.
 9. [Terminal and Find](terminal-and-find.md): a terminal on the server, and finding files by name.
 10. [Command line](command-line.md): the `sluice` command, for working with your servers from the terminal: copying files, running commands, editing, scripts, and use with AI tools.
-11. [Settings](settings.md): every setting, pane by pane.
-12. [Security and privacy](security-and-privacy.md): server identity checks, certificates, plain FTP and HTTP, redirects, jump hosts and proxies, saved passwords and secrets, the `sluice` command, and what Sluice sends over the internet.
-13. [Troubleshooting](troubleshooting.md): what Sluice's messages mean, what to do about them, and how to report a problem.
+11. [Full screen in the terminal](full-screen.md): your sites and their files in the terminal, by keyboard.
+12. [Settings](settings.md): every setting, pane by pane.
+13. [Security and privacy](security-and-privacy.md): server identity checks, certificates, plain FTP and HTTP, redirects, jump hosts and proxies, saved passwords and secrets, the `sluice` command, and what Sluice sends over the internet.
+14. [Troubleshooting](troubleshooting.md): what Sluice's messages mean, what to do about them, and how to report a problem.
 
 ## What works today
 
